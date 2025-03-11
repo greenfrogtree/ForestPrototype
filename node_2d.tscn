@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://dhy3c6walnpbs"]
+
+[ext_resource type="Script" path="res://Player.gd" id="1_m4aue"]
+[ext_resource type="Script" path="res://World.gd" id="1_xyjv1"]
+[ext_resource type="Texture2D" uid="uid://31tdjntm40w5" path="res://icon.svg" id="2_jjq60"]
+[ext_resource type="PackedScene" uid="uid://c3qq7kqaryq71" path="res://tree.tscn" id="3_utip1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tn2kr"]
+radius = 24.0832
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ka4vf"]
+size = Vector2(101, 102)
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "objectsroot")]
+script = ExtResource("1_xyjv1")
+player = NodePath("objectsroot/Player")
+objectsroot = NodePath("objectsroot")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="objectsroot" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" type="CharacterBody2D" parent="objectsroot"]
+y_sort_enabled = true
+script = ExtResource("1_m4aue")
+
+[node name="Icon" type="Sprite2D" parent="objectsroot/Player"]
+y_sort_enabled = true
+position = Vector2(-2, -4)
+texture = ExtResource("2_jjq60")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objectsroot/Player"]
+y_sort_enabled = true
+position = Vector2(-2, 34)
+shape = SubResource("CircleShape2D_tn2kr")
+
+[node name="Area2D" type="Area2D" parent="objectsroot/Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objectsroot/Player/Area2D"]
+position = Vector2(72, 3)
+rotation = 0.826859
+shape = SubResource("RectangleShape2D_ka4vf")
+
+[node name="Node2D" parent="objectsroot" instance=ExtResource("3_utip1")]
+position = Vector2(220, -105)
