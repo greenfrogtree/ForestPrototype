@@ -15,6 +15,7 @@ func damage(amount):
 	if health <= 0:
 		die()
 func die():
+	Global.wood1 +=1
 	queue_free()
 	
 	

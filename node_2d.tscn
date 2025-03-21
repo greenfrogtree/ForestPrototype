@@ -1,34 +1,254 @@
-[gd_scene load_steps=7 format=3 uid="uid://dhy3c6walnpbs"]
+[gd_scene load_steps=34 format=3 uid="uid://dhy3c6walnpbs"]
 
 [ext_resource type="Script" path="res://Player.gd" id="1_m4aue"]
 [ext_resource type="Script" path="res://World.gd" id="1_xyjv1"]
 [ext_resource type="Texture2D" uid="uid://31tdjntm40w5" path="res://icon.svg" id="2_jjq60"]
+[ext_resource type="Script" path="res://Camera2D.gd" id="2_k343x"]
+[ext_resource type="Texture2D" uid="uid://c4voy8otr7vv" path="res://Small-8-Direction-Characters_by_AxulArt.png" id="3_umra4"]
 [ext_resource type="PackedScene" uid="uid://c3qq7kqaryq71" path="res://tree.tscn" id="3_utip1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lby73"]
+atlas = ExtResource("3_umra4")
+region = Rect2(64, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_706ea"]
+atlas = ExtResource("3_umra4")
+region = Rect2(64, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1moj"]
+atlas = ExtResource("3_umra4")
+region = Rect2(64, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l35ha"]
+atlas = ExtResource("3_umra4")
+region = Rect2(80, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ku0s5"]
+atlas = ExtResource("3_umra4")
+region = Rect2(80, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uufq"]
+atlas = ExtResource("3_umra4")
+region = Rect2(80, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g53vd"]
+atlas = ExtResource("3_umra4")
+region = Rect2(48, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_om0xd"]
+atlas = ExtResource("3_umra4")
+region = Rect2(48, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ruy6"]
+atlas = ExtResource("3_umra4")
+region = Rect2(48, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gouw"]
+atlas = ExtResource("3_umra4")
+region = Rect2(96, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hqoq"]
+atlas = ExtResource("3_umra4")
+region = Rect2(96, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scneo"]
+atlas = ExtResource("3_umra4")
+region = Rect2(96, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2s2e"]
+atlas = ExtResource("3_umra4")
+region = Rect2(32, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7boqm"]
+atlas = ExtResource("3_umra4")
+region = Rect2(32, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6f50"]
+atlas = ExtResource("3_umra4")
+region = Rect2(32, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g4nv"]
+atlas = ExtResource("3_umra4")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ko14m"]
+atlas = ExtResource("3_umra4")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xddhg"]
+atlas = ExtResource("3_umra4")
+region = Rect2(0, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfnty"]
+atlas = ExtResource("3_umra4")
+region = Rect2(112, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_janlj"]
+atlas = ExtResource("3_umra4")
+region = Rect2(112, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5umjl"]
+atlas = ExtResource("3_umra4")
+region = Rect2(112, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id88i"]
+atlas = ExtResource("3_umra4")
+region = Rect2(16, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wdi8"]
+atlas = ExtResource("3_umra4")
+region = Rect2(16, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjipx"]
+atlas = ExtResource("3_umra4")
+region = Rect2(16, 72, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vuo7i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lby73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_706ea")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1moj")
+}],
+"loop": true,
+"name": &"down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l35ha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ku0s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uufq")
+}],
+"loop": true,
+"name": &"downleft",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g53vd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_om0xd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ruy6")
+}],
+"loop": true,
+"name": &"downright",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gouw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hqoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scneo")
+}],
+"loop": true,
+"name": &"left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2s2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7boqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6f50")
+}],
+"loop": true,
+"name": &"right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g4nv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ko14m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xddhg")
+}],
+"loop": true,
+"name": &"up",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfnty")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_janlj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5umjl")
+}],
+"loop": true,
+"name": &"upleft",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_id88i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wdi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjipx")
+}],
+"loop": true,
+"name": &"upright",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tn2kr"]
 radius = 24.0832
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ka4vf"]
-size = Vector2(101, 102)
+size = Vector2(53.2674, 52.5302)
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "objectsroot")]
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "objectsroot", "textbar1")]
 script = ExtResource("1_xyjv1")
 player = NodePath("objectsroot/Player")
 objectsroot = NodePath("objectsroot")
+textbar1 = NodePath("CanvasLayer/RichTextLabel")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("2_k343x")
 
 [node name="objectsroot" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="Player" type="CharacterBody2D" parent="objectsroot"]
+[node name="Player" type="CharacterBody2D" parent="objectsroot" node_paths=PackedStringArray("attack")]
 y_sort_enabled = true
 script = ExtResource("1_m4aue")
+attack = NodePath("Area2D")
 
-[node name="Icon" type="Sprite2D" parent="objectsroot/Player"]
+[node name="Icon" type="AnimatedSprite2D" parent="objectsroot/Player"]
 y_sort_enabled = true
+texture_filter = 1
 position = Vector2(-2, -4)
-texture = ExtResource("2_jjq60")
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_vuo7i")
+animation = &"left"
+frame_progress = 0.678138
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="objectsroot/Player"]
 y_sort_enabled = true
@@ -37,10 +257,52 @@ shape = SubResource("CircleShape2D_tn2kr")
 
 [node name="Area2D" type="Area2D" parent="objectsroot/Player"]
 
+[node name="Icon2" type="Sprite2D" parent="objectsroot/Player/Area2D"]
+y_sort_enabled = true
+position = Vector2(38, 2)
+rotation = 0.769369
+scale = Vector2(0.418103, 0.403781)
+texture = ExtResource("2_jjq60")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="objectsroot/Player/Area2D"]
-position = Vector2(72, 3)
+position = Vector2(37.6378, 2.1892)
 rotation = 0.826859
 shape = SubResource("RectangleShape2D_ka4vf")
+disabled = true
 
 [node name="Node2D" parent="objectsroot" instance=ExtResource("3_utip1")]
 position = Vector2(220, -105)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+offset_left = 18.0
+offset_top = 96.0
+offset_right = 126.0
+offset_bottom = 280.0
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Axe Size"
+
+[node name="Button2" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Axe Speed"
+
+[node name="Button3" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Player Speed"
+
+[node name="Button4" type="Button" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+text = "Durability"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer"]
+offset_left = 36.0
+offset_top = 39.0
+offset_right = 161.0
+offset_bottom = 78.0
+scale = Vector2(2, 2)
+text = "test"
+
+[connection signal="body_entered" from="objectsroot/Player/Area2D" to="objectsroot/Player" method="_on_area_2d_body_entered"]
