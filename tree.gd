@@ -1,5 +1,7 @@
 extends Node2D
 var health = 100
+var item = preload("res://Item.tscn")
+
 @export var health_bar: ProgressBar
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -15,7 +17,9 @@ func damage(amount):
 	if health <= 0:
 		die()
 func die():
-	Global.wood1 +=1
+	var new_item = item.instantiate()
+	new_item.global_position = self.global_position
+	get_tree().get_root().add_child(new_item)
 	queue_free()
 	
 	

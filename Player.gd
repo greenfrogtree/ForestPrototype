@@ -1,12 +1,13 @@
 extends CharacterBody2D
 @export var speed = 200
 @export var attack: Area2D
-@export var attack_cooldown = 0.75
+@export var attack_cooldown = 2
 var attack_timer = attack_cooldown
 @export var attack_size =1
-var attack_damage = 30
+var attack_damage = Global.damage
 var old_direction = "up"
 var new_direction = ""
+signal durability_lost(amount)
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
@@ -56,4 +57,16 @@ func swing():
 func _on_area_2d_body_entered(body):
 	if body.is_in_group("tree"):
 		body.get_parent().damage(attack_damage)
+		Global.durability -= 1
+		emit_signal("durability_lost",1)
+		
+	
 	pass # Replace with function body.
+
+
+
+func _on_area_2d_3_area_entered(area):
+	pass # Replace with function body.
+	if area.is_in_group("pickup"):
+		print("pickup")
+		area.object_root.die()

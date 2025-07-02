@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4voy8otr7vv"
-path="res://.godot/imported/Small-8-Direction-Characters_by_AxulArt.png-e351c7e9af353b1b96c21a0c075f55d7.ctex"
+uid="uid://dcl4b6v83h7oo"
+path="res://.godot/imported/WalkingFinal-Sheet.png-f3492266c475f3dba4681f7f4ef49a26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Small-8-Direction-Characters_by_AxulArt.png"
-dest_files=["res://.godot/imported/Small-8-Direction-Characters_by_AxulArt.png-e351c7e9af353b1b96c21a0c075f55d7.ctex"]
+source_file="res://WalkingFinal-Sheet.png"
+dest_files=["res://.godot/imported/WalkingFinal-Sheet.png-f3492266c475f3dba4681f7f4ef49a26.ctex"]
 
 [params]
 
