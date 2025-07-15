@@ -14,6 +14,7 @@ textbar1 = NodePath("CanvasLayer/RichTextLabel")
 durability_bar = NodePath("CanvasLayer/Durability")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
 script = ExtResource("2_k343x")
 
 [node name="objectsroot" type="Node2D" parent="."]
@@ -27,10 +28,11 @@ position = Vector2(220, -105)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+visible = false
 offset_left = 18.0
 offset_top = 96.0
-offset_right = 126.0
-offset_bottom = 280.0
+offset_right = 191.0
+offset_bottom = 232.0
 
 [node name="Button" type="Button" parent="CanvasLayer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 30)
@@ -54,7 +56,7 @@ offset_left = 36.0
 offset_top = 39.0
 offset_right = 161.0
 offset_bottom = 78.0
-scale = Vector2(2, 2)
+scale = Vector2(0.304202, 0.353818)
 text = "test"
 
 [node name="Durability" type="ProgressBar" parent="CanvasLayer"]
@@ -62,6 +64,7 @@ offset_left = 20.0
 offset_top = 12.0
 offset_right = 229.0
 offset_bottom = 39.0
+scale = Vector2(0.164362, 0.164362)
 
 [node name="Node2D" parent="." instance=ExtResource("8_c08bm")]
 position = Vector2(-24, 101)

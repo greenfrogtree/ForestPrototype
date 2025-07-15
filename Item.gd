@@ -1,19 +1,20 @@
 extends Node2D
 var pickup_object
-@export var image: Texture2D
 @export var object_name: String
-@export var value: int
+@export var value: int = 1
 @export var id: int
 @export var speed: float
 @export var bounce_distance: float = 1
+@export var sprite:Sprite2D
 var picked_up: bool = false
 var follow_rate: float = 0
-var max_speed: float = 1000
+var max_speed: float = 200
 var rng = RandomNumberGenerator.new()
+var item_info: item_resource
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
-
+	sprite.texture = item_info.sprite
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

@@ -29,7 +29,7 @@ func _process(delta):
 	cur_chunk = Vector2(floor(player.global_position.x/1000)+500,floor(player.global_position.y/1000)+500)
 	if Input.is_key_label_pressed(KEY_0):
 		var newitem = generic_item.instantiate()
-		newitem.global_position = $objectsroot/Player.global_position + Vector2(100,100)
+		newitem.global_position = $objectsroot/Player2.global_position + Vector2(100,100)
 		add_child(newitem)
 		
 	if cur_chunk != past_chunk:

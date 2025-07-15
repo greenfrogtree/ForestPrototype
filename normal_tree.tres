@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="tree_resource" load_steps=2 format=3 uid="uid://cji4kltvclou8"]
+
+[ext_resource type="Script" path="res://tree_resource.gd" id="1_pkgwi"]
+
+[resource]
+script = ExtResource("1_pkgwi")
+name = ""
+health = 0
+hitbox_radius = 0.0
+drops = Array[Resource]([null])
+drops_ranges = Array[Vector2]([Vector2(0, 0)])
