@@ -1,10 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://dhy3c6walnpbs"]
+[gd_scene load_steps=5 format=3 uid="uid://dhy3c6walnpbs"]
 
 [ext_resource type="Script" path="res://World.gd" id="1_xyjv1"]
 [ext_resource type="Script" path="res://Camera2D.gd" id="2_k343x"]
 [ext_resource type="PackedScene" uid="uid://c3qq7kqaryq71" path="res://tree.tscn" id="3_utip1"]
 [ext_resource type="PackedScene" uid="uid://3lor4b15v3sl" path="res://player.tscn" id="7_dfuo4"]
-[ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Item.tscn" id="8_c08bm"]
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "objectsroot", "textbar1", "durability_bar")]
 script = ExtResource("1_xyjv1")
@@ -65,12 +64,6 @@ offset_top = 12.0
 offset_right = 229.0
 offset_bottom = 39.0
 scale = Vector2(0.164362, 0.164362)
-
-[node name="Node2D" parent="." instance=ExtResource("8_c08bm")]
-position = Vector2(-24, 101)
-
-[node name="Node2D2" parent="." instance=ExtResource("8_c08bm")]
-position = Vector2(-81, 76)
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]

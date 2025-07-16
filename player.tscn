@@ -1,9 +1,10 @@
-[gd_scene load_steps=73 format=3 uid="uid://3lor4b15v3sl"]
+[gd_scene load_steps=74 format=3 uid="uid://3lor4b15v3sl"]
 
 [ext_resource type="Script" path="res://Player.gd" id="1_65vsc"]
 [ext_resource type="Texture2D" uid="uid://dcl4b6v83h7oo" path="res://WalkingFinal-Sheet.png" id="2_0oe3w"]
 [ext_resource type="PackedScene" uid="uid://c7jyqk0b7rnr3" path="res://swing.tscn" id="4_0l8l0"]
 [ext_resource type="Script" path="res://Pickup.gd" id="4_1e2q1"]
+[ext_resource type="Script" path="res://InventoryManager.gd" id="5_nvvdo"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7seva"]
 load_path = "res://.godot/imported/WalkingFinal-Sheet.png-f3492266c475f3dba4681f7f4ef49a26.ctex"
@@ -505,10 +506,11 @@ radius = 4.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_2m02c"]
 radius = 21.0238
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("swing_hitbox")]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("swing_hitbox", "inventory_manager")]
 script = ExtResource("1_65vsc")
 speed = 60
 swing_hitbox = NodePath("Swing")
+inventory_manager = NodePath("InventoryManager")
 
 [node name="Icon" type="AnimatedSprite2D" parent="."]
 y_sort_enabled = true
@@ -537,5 +539,8 @@ y_sort_enabled = true
 shape = SubResource("CircleShape2D_5coah")
 
 [node name="Swing" parent="." instance=ExtResource("4_0l8l0")]
+
+[node name="InventoryManager" type="Node2D" parent="."]
+script = ExtResource("5_nvvdo")
 
 [connection signal="area_entered" from="Area2D3" to="." method="_on_area_2d_3_area_entered"]

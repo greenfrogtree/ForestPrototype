@@ -1,35 +1,35 @@
 [gd_scene load_steps=4 format=3 uid="uid://c3qq7kqaryq71"]
 
 [ext_resource type="Script" path="res://tree.gd" id="1_4htgh"]
-[ext_resource type="Texture2D" uid="uid://31tdjntm40w5" path="res://icon.svg" id="1_jtb0k"]
+[ext_resource type="Resource" uid="uid://cji4kltvclou8" path="res://normal_tree.tres" id="2_3mibg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ra52k"]
 resource_local_to_scene = true
-radius = 17.1172
+radius = 3.0
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("health_bar", "sprite", "collision")]
 y_sort_enabled = true
-scale = Vector2(0.25409, 0.25409)
 script = ExtResource("1_4htgh")
+tree_info = ExtResource("2_3mibg")
 health_bar = NodePath("Health")
 sprite = NodePath("Icon")
 collision = NodePath("StaticBody2D/CollisionShape2D")
 
 [node name="Icon" type="Sprite2D" parent="."]
 y_sort_enabled = true
-position = Vector2(-0.499968, -45)
-texture = ExtResource("1_jtb0k")
+texture_filter = 1
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." groups=["tree"]]
 position = Vector2(-0.499968, -45)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(1, 51)
+position = Vector2(0.499968, 56)
 shape = SubResource("CircleShape2D_ra52k")
 
 [node name="Health" type="ProgressBar" parent="."]
 visible = false
-offset_left = -39.0
-offset_top = 23.0
-offset_right = 39.0
-offset_bottom = 50.0
+offset_left = -5.0
+offset_top = 15.0
+offset_right = 95.0
+offset_bottom = 42.0
+scale = Vector2(0.1, 0.1)

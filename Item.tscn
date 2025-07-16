@@ -1,16 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://by5cr47y56030"]
+[gd_scene load_steps=5 format=3 uid="uid://by5cr47y56030"]
 
 [ext_resource type="Script" path="res://Item.gd" id="1_k4nma"]
+[ext_resource type="Script" path="res://InventoryManager.gd" id="3_1dg7g"]
 [ext_resource type="Script" path="res://Container.gd" id="3_jmach"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ip83l"]
-radius = 15.8114
+radius = 12.51
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sprite") groups=["pickup"]]
-scale = Vector2(0.234043, 0.348837)
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sprite", "inventory_manager") groups=["pickup"]]
 script = ExtResource("1_k4nma")
 bounce_distance = 10.0
 sprite = NodePath("Sprite2D")
+inventory_manager = NodePath("InventoryManager")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 
@@ -22,5 +23,8 @@ object_root = NodePath("..")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(16, 17)
 shape = SubResource("CircleShape2D_ip83l")
+
+[node name="InventoryManager" type="Node2D" parent="."]
+script = ExtResource("3_1dg7g")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

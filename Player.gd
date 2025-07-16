@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var attack_cooldown = 2
 @export var attack_duration = 0.1
 @export var swing_hitbox: Node2D
+@export var inventory_manager: InventoryManager
 var attack_timer = attack_cooldown
 @export var attack_size =1
 var attack_damage = Global.damage
@@ -68,5 +69,4 @@ func attack_hit(body):
 func _on_area_2d_3_area_entered(area):
 	pass # Replace with function body.
 	if area.is_in_group("pickup"):
-		print("pickup")
-		area.object_root.die()
+		area.object_root.taken = true

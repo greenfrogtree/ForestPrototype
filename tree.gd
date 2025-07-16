@@ -5,6 +5,7 @@ var item = preload("res://Item.tscn")
 @export var health_bar: ProgressBar
 @export var sprite: Sprite2D
 @export var collision: CollisionShape2D
+var dead = false
 var rng = RandomNumberGenerator.new()
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -17,27 +18,27 @@ func _ready():
 func _process(delta):
 	pass
 func damage(amount):
+	if dead:
+		return
 	health_bar.visible = true
 	health -= amount
 	health_bar.value = health
 	if health <= 0:
 		die()
 func die():
-	collision.disabled = true
+	print("died")
+	dead = true
 	sprite.texture = tree_info.dead_sprite
 	health_bar.visible = false
 	for i in range(tree_info.drops.size()):
 		var item = tree_info.drops[i]
 		var items_range = tree_info.drops_ranges[i]
 		for g in range(rng.randi_range(items_range.x,items_range.y)):
-			spawn_item(self.global_position, item)
-			
-		
-	
-	
+			spawn_item(self.global_position + Vector2(rng.randf_range(-10,10), rng.randf_range(-10,10)), item)
+
 func spawn_item(location, resource):
 	var new_item = item.instantiate()
-	item.item_info = resource
+	new_item.item_info = resource
 	new_item.global_position = location
 	get_tree().get_root().add_child(new_item)
 	
