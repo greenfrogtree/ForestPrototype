@@ -13,5 +13,5 @@ func _process(delta):
 
 func _on_button_pressed():
 	Global.durability = Global.max_durability
-	get_tree().change_scene_to_file("res://node_2d.tscn")
+	get_tree().change_scene_to_file("uid://dhy3c6walnpbs")
 	pass # Replace with function body.

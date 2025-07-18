@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcl4b6v83h7oo"
-path="res://.godot/imported/WalkingFinal-Sheet.png-f3492266c475f3dba4681f7f4ef49a26.ctex"
+uid="uid://xtvittpgus85"
+path="res://.godot/imported/WoodItem.png-96c92f2ff595b110e66defc905e9710e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://WalkingFinal-Sheet.png"
-dest_files=["res://.godot/imported/WalkingFinal-Sheet.png-f3492266c475f3dba4681f7f4ef49a26.ctex"]
+source_file="res://resources/items/WoodItem.png"
+dest_files=["res://.godot/imported/WoodItem.png-96c92f2ff595b110e66defc905e9710e.ctex"]
 
 [params]
 

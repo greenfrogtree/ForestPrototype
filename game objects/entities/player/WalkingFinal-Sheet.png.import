@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cac0ta6edv2hw"
-path="res://.godot/imported/Stump.png-14508cf4cdf79edf71ee92c5122a8009.ctex"
+uid="uid://dcl4b6v83h7oo"
+path="res://.godot/imported/WalkingFinal-Sheet.png-200afad3b657d08953596a55a074f5fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Stump.png"
-dest_files=["res://.godot/imported/Stump.png-14508cf4cdf79edf71ee92c5122a8009.ctex"]
+source_file="res://game objects/entities/player/WalkingFinal-Sheet.png"
+dest_files=["res://.godot/imported/WalkingFinal-Sheet.png-200afad3b657d08953596a55a074f5fe.ctex"]
 
 [params]
 

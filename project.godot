@@ -13,11 +13,10 @@ config_version=5
 config/name="Forest Prototype"
 run/main_scene="res://MainScreen.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
-config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*res://global.gd"
+Global="*res://Autoloads/global.gd"
 
 [display]
 

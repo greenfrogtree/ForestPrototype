@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="tree_resource" load_steps=5 format=3 uid="uid://cji4kltvclou8"]
+
+[ext_resource type="Texture2D" uid="uid://cac0ta6edv2hw" path="res://resources/trees/Stump.png" id="1_iih4v"]
+[ext_resource type="Script" path="res://resources/trees/tree_resource.gd" id="1_pkgwi"]
+[ext_resource type="Resource" uid="uid://dlyufyd10jl88" path="res://resources/items/wood.tres" id="2_xh87s"]
+[ext_resource type="Texture2D" uid="uid://beqvlw3vchq0q" path="res://resources/trees/Tree.png" id="3_nycpe"]
+
+[resource]
+script = ExtResource("1_pkgwi")
+name = "Tree"
+sprite = ExtResource("3_nycpe")
+dead_sprite = ExtResource("1_iih4v")
+health = 100
+hitbox_radius = 3.0
+drops = Array[Resource]([ExtResource("2_xh87s")])
+drops_ranges = Array[Vector2]([Vector2(1, 3)])

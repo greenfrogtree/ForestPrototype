@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c7jyqk0b7rnr3"]
 
-[ext_resource type="Script" path="res://swing.gd" id="1_ukua8"]
+[ext_resource type="Script" path="res://game objects/entities/player/swing.gd" id="1_ukua8"]
 
 [node name="Swing" type="Node2D" node_paths=PackedStringArray("collision")]
 script = ExtResource("1_ukua8")

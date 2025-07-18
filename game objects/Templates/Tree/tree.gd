@@ -1,6 +1,6 @@
 extends Node2D
 var health = 100
-var item = preload("res://Item.tscn")
+var item = preload("uid://by5cr47y56030")
 @export var tree_info: tree_resource
 @export var health_bar: ProgressBar
 @export var sprite: Sprite2D
@@ -26,7 +26,6 @@ func damage(amount):
 	if health <= 0:
 		die()
 func die():
-	print("died")
 	dead = true
 	sprite.texture = tree_info.dead_sprite
 	health_bar.visible = false

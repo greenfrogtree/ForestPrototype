@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhy3c6walnpbs"]
+
+[ext_resource type="Script" path="res://Game World/World.gd" id="1_xyjv1"]
+[ext_resource type="Script" path="res://Camera2D.gd" id="2_k343x"]
+[ext_resource type="PackedScene" uid="uid://3lor4b15v3sl" path="res://game objects/entities/player/player.tscn" id="7_dfuo4"]
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "objectsroot", "durability_bar")]
+script = ExtResource("1_xyjv1")
+player = NodePath("objectsroot/Player2")
+objectsroot = NodePath("objectsroot")
+durability_bar = NodePath("CanvasLayer/Durability")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+script = ExtResource("2_k343x")
+
+[node name="objectsroot" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player2" parent="objectsroot" instance=ExtResource("7_dfuo4")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Durability" type="ProgressBar" parent="CanvasLayer"]
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 212.0
+offset_bottom = 31.0
+scale = Vector2(0.164362, 0.164362)

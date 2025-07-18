@@ -5,11 +5,13 @@ extends CharacterBody2D
 @export var attack_duration = 0.1
 @export var swing_hitbox: Node2D
 @export var inventory_manager: InventoryManager
+@export var animation : AnimatedSprite2D
 var attack_timer = attack_cooldown
 @export var attack_size =1
 var attack_damage = Global.damage
 var old_direction = "up"
 var new_direction = ""
+
 signal durability_lost(amount)
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -22,29 +24,25 @@ func _process(delta):
 	new_direction = ""
 	velocity= Vector2(0,0)
 	if Input.is_action_pressed("up"):
-		velocity.y = -1*speed
-		new_direction += "up"
-		swing_hitbox.rotation = atan(velocity.y/velocity.x)
+		velocity.y += -1
 	if Input.is_action_pressed("down"):
-		velocity.y = 1*speed
-		new_direction += "down"
-		swing_hitbox.rotation = atan(velocity.y/velocity.x)
+		velocity.y += 1
 	if Input.is_action_pressed("left"):
-		velocity.x = -1*speed
-		new_direction += "left"
-		swing_hitbox.rotation = atan(velocity.y/velocity.x) +PI
+		velocity.x += -1
 	if Input.is_action_pressed("right"):
-		velocity.x = speed
-		new_direction += "right"
-		swing_hitbox.rotation = atan(velocity.y/velocity.x)
-	if new_direction != old_direction:
-		$Icon.play(new_direction)
+		velocity.x += 1
+	animation.character_direction = velocity
 	velocity = velocity.normalized()*speed
-	old_direction = new_direction
+	
 	if attack_timer <= 0:
 		attack_timer = attack_cooldown
 		swing()
 	attack_timer -= delta
+	
+	if velocity != Vector2(0,0):
+		swing_hitbox.rotation = atan(velocity.y/velocity.x)
+		if velocity.x <0:
+			swing_hitbox.rotation+= PI
 	move_and_slide()
 func swing():
 
@@ -70,3 +68,9 @@ func _on_area_2d_3_area_entered(area):
 	pass # Replace with function body.
 	if area.is_in_group("pickup"):
 		area.object_root.taken = true
+
+
+func _on_area_2d_3_area_exited(area):
+	if area.is_in_group("pickup"):
+		area.object_root.taken = false
+	pass # Replace with function body.
