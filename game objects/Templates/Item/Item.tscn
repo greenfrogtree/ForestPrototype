@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://by5cr47y56030"]
 
-[ext_resource type="Script" path="res://game objects/Templates/Item/Item.gd" id="1_aao82"]
-[ext_resource type="Script" path="res://game objects/Templates/Item/Container.gd" id="2_ntp3k"]
-[ext_resource type="Script" path="res://ScriptComponents/InventoryManager.gd" id="3_r23w4"]
+[ext_resource type="Script" uid="uid://ws1e0cay1x2t" path="res://game objects/Templates/Item/Item.gd" id="1_aao82"]
+[ext_resource type="Script" uid="uid://d2ua7ihhjll3u" path="res://game objects/Templates/Item/Container.gd" id="2_ntp3k"]
+[ext_resource type="Script" uid="uid://cnw47jkxmygv6" path="res://ScriptComponents/InventoryManager.gd" id="3_r23w4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ip83l"]
 radius = 5.52268

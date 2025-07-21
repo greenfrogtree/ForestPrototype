@@ -1,13 +1,13 @@
-[gd_scene load_steps=143 format=3 uid="uid://3lor4b15v3sl"]
+[gd_scene load_steps=144 format=3 uid="uid://3lor4b15v3sl"]
 
-[ext_resource type="Script" path="res://game objects/entities/player/Player.gd" id="1_65vsc"]
+[ext_resource type="Script" uid="uid://7ruok2hnc6ki" path="res://game objects/entities/player/Player.gd" id="1_65vsc"]
 [ext_resource type="Texture2D" uid="uid://dcl4b6v83h7oo" path="res://game objects/entities/player/WalkingFinal-Sheet.png" id="2_0oe3w"]
 [ext_resource type="Texture2D" uid="uid://ckydhnlqqiwkh" path="res://game objects/entities/player/Idle-Sheet.png" id="2_b88vp"]
-[ext_resource type="Script" path="res://game objects/entities/player/CharacterAnimation.gd" id="3_i80o2"]
+[ext_resource type="Script" uid="uid://dwlk34xjt4g42" path="res://game objects/entities/player/CharacterAnimation.gd" id="3_i80o2"]
 [ext_resource type="PackedScene" uid="uid://c7jyqk0b7rnr3" path="res://game objects/entities/player/swing.tscn" id="4_0l8l0"]
-[ext_resource type="Script" path="res://game objects/entities/player/Pickup.gd" id="4_1e2q1"]
+[ext_resource type="Script" uid="uid://d2w1s3mawuygy" path="res://game objects/entities/player/Pickup.gd" id="4_1e2q1"]
 [ext_resource type="Texture2D" uid="uid://dscphvjhqkurn" path="res://resources/items/Axe1.png" id="5_13rcp"]
-[ext_resource type="Script" path="res://ScriptComponents/InventoryManager.gd" id="5_nvvdo"]
+[ext_resource type="Script" uid="uid://cnw47jkxmygv6" path="res://ScriptComponents/InventoryManager.gd" id="5_nvvdo"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7seva"]
 load_path = "res://.godot/imported/WalkingFinal-Sheet.png-f3492266c475f3dba4681f7f4ef49a26.ctex"
@@ -991,6 +991,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_84hrf"]
+viewport_path = NodePath("Icon/SubViewport")
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_5coah"]
 radius = 4.0
 
@@ -1002,7 +1005,7 @@ resource_name = "new_animation"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vle3h"]
 _data = {
-"new_animation": SubResource("Animation_0q7qg")
+&"new_animation": SubResource("Animation_0q7qg")
 }
 
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("swing_hitbox", "inventory_manager", "animation")]
@@ -1012,17 +1015,39 @@ swing_hitbox = NodePath("Swing")
 inventory_manager = NodePath("InventoryManager")
 animation = NodePath("Icon")
 
-[node name="Icon" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("weapon")]
+[node name="Icon" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("weapon", "weapon_renderer")]
 texture_filter = 1
 position = Vector2(0, 8)
 sprite_frames = SubResource("SpriteFrames_hpqev")
-animation = &"leftidle"
+animation = &"left"
 script = ExtResource("3_i80o2")
-weapon = NodePath("Weapon")
+weapon = NodePath("SubViewport/Weapon")
+weapon_renderer = NodePath("WeaponRenderer")
 
-[node name="Weapon" type="Sprite2D" parent="Icon"]
-position = Vector2(0, -1)
+[node name="WeaponRenderer" type="TextureRect" parent="Icon"]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -77.0
+offset_right = 48.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_84hrf")
+
+[node name="SubViewport" type="SubViewport" parent="Icon"]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(128, 128)
+
+[node name="Weapon" type="Sprite2D" parent="Icon/SubViewport"]
+position = Vector2(64, 64)
 texture = ExtResource("5_13rcp")
+flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 y_sort_enabled = true
@@ -1054,7 +1079,7 @@ script = ExtResource("5_nvvdo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_vle3h")
+&"": SubResource("AnimationLibrary_vle3h")
 }
 
 [connection signal="area_entered" from="Area2D3" to="." method="_on_area_2d_3_area_entered"]

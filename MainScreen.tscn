@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://boi27b2iwylct"]
 
-[ext_resource type="Script" path="res://Menu.gd" id="1_acleo"]
+[ext_resource type="Script" uid="uid://cry64nnm5j4xw" path="res://Menu.gd" id="1_acleo"]
 
 [node name="Node2D" type="Node2D"]
 

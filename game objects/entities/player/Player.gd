@@ -45,9 +45,9 @@ func _process(delta):
 			swing_hitbox.rotation+= PI
 	move_and_slide()
 func swing():
-
 	swing_hitbox.collision.disabled = false
-	await get_tree().create_timer(0.1).timeout
+	animation.play_attack(attack_duration)
+	await get_tree().create_timer(attack_duration).timeout
 	swing_hitbox.collision.disabled = true
 	
 
