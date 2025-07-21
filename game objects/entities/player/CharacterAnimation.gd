@@ -1,6 +1,7 @@
 extends AnimatedSprite2D
 var character_direction:Vector2
 var old_direction: Vector2
+@export var legs: AnimatedSprite2D
 @export var weapon: Node2D
 @export var weapon_renderer:TextureRect
 var direction_dict= {Vector2(1,1): "downright", 
@@ -46,6 +47,7 @@ func _process(delta):
 		
 		if character_direction == IDLE_VECTOR:
 			play(direction_dict[old_direction]+"idle")
+			legs.play(direction_dict[old_direction]+"idle")
 			if old_direction.y == -1:
 				weapon_renderer.show_behind_parent = true
 			old_direction = character_direction
@@ -56,6 +58,7 @@ func _process(delta):
 		var current_frame = get_frame()
 		var current_progress = get_frame_progress()
 		play(direction_dict[character_direction])
+		legs.play(direction_dict[character_direction])
 		set_frame_and_progress(current_frame, current_progress)
 	old_direction = character_direction
 func weapon_bob()->void:
