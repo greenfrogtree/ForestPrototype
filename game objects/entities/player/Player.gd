@@ -11,7 +11,7 @@ var attack_timer = attack_cooldown
 var attack_damage = Global.damage
 var old_direction = "up"
 var new_direction = ""
-
+var angle: float
 signal durability_lost(amount)
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -40,13 +40,14 @@ func _process(delta):
 	attack_timer -= delta
 	
 	if velocity != Vector2(0,0):
-		swing_hitbox.rotation = atan(velocity.y/velocity.x)
+		angle = atan(velocity.y/velocity.x)
 		if velocity.x <0:
-			swing_hitbox.rotation+= PI
+			angle += PI
+			swing_hitbox.rotation = angle
 	move_and_slide()
 func swing():
 	swing_hitbox.collision.disabled = false
-	animation.play_attack(attack_duration)
+	animation.play_attack(attack_duration, rad_to_deg(angle) )
 	await get_tree().create_timer(attack_duration).timeout
 	swing_hitbox.collision.disabled = true
 	

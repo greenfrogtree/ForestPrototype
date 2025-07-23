@@ -1,6 +1,7 @@
 extends AnimatedSprite2D
 var character_direction:Vector2
 var old_direction: Vector2
+var weapon_angle = 30
 @export var legs: AnimatedSprite2D
 @export var weapon: Node2D
 @export var weapon_renderer:TextureRect
@@ -12,6 +13,11 @@ var direction_dict= {Vector2(1,1): "downright",
 					Vector2(-1,-1): "upleft",
 					Vector2(0,-1): "up",
 					Vector2(1,-1): "upright"}
+
+var weapon_dict  = {
+	
+	
+}
 enum state {WALKING, IDLE}
 var cur_state
 enum direction {LEFT, RIGHT}
@@ -73,11 +79,20 @@ func weapon_bob()->void:
 				weapon.position.y = default_y-1
 			else:
 				weapon.position.y =default_y
-func play_attack(length: float):
+func play_attack(length: float, angle: float):
+	var angle_1 = angle - 90 - weapon_angle
+	var angle_2 = angle + 90 - weapon_angle
 	attacking = true
+	weapon.flip_h = false
+	weapon.flip_v = false
+	weapon.rotation_degrees = angle_1
+	await get_tree().create_timer(0.2).timeout
 	weapon.visible = false
 	await get_tree().create_timer(length).timeout
-	weapon.flip_h = !weapon.flip_h
 	weapon.visible = true
+	weapon.rotation_degrees = angle_2
+	await get_tree().create_timer(0.2).timeout
+	weapon.flip_v = false
+	
 	attacking= false
 	
