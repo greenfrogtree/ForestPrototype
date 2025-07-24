@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://3lor4b15v3sl"]
+[gd_scene load_steps=17 format=3 uid="uid://3lor4b15v3sl"]
 
 [ext_resource type="Script" uid="uid://7ruok2hnc6ki" path="res://game objects/entities/player/Player.gd" id="1_65vsc"]
 [ext_resource type="SpriteFrames" uid="uid://6wse56rcnowx" path="res://game objects/entities/player/head.tres" id="2_84hrf"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dscphvjhqkurn" path="res://resources/items/Axe1.png" id="5_13rcp"]
 [ext_resource type="Script" uid="uid://cnw47jkxmygv6" path="res://ScriptComponents/InventoryManager.gd" id="5_nvvdo"]
 [ext_resource type="Shader" uid="uid://ch21uyqk4vm0i" path="res://game objects/entities/player/cleanedge.gdshader" id="5_okubs"]
+[ext_resource type="PackedScene" uid="uid://qs5vvuasdnyk" path="res://game objects/entities/swing_detection.tscn" id="9_rywli"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_84hrf"]
 viewport_path = NodePath("Icon/SubViewport")
@@ -34,10 +35,11 @@ _data = {
 &"new_animation": SubResource("Animation_0q7qg")
 }
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("swing_hitbox", "inventory_manager", "animation")]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("swing_hitbox", "swing_detection", "inventory_manager", "animation")]
 script = ExtResource("1_65vsc")
 speed = 60
 swing_hitbox = NodePath("Swing")
+swing_detection = NodePath("swing_detection")
 inventory_manager = NodePath("InventoryManager")
 animation = NodePath("Icon")
 
@@ -45,7 +47,7 @@ animation = NodePath("Icon")
 texture_filter = 1
 position = Vector2(0, 8)
 sprite_frames = ExtResource("2_okubs")
-animation = &"downidle"
+animation = &"down"
 script = ExtResource("3_i80o2")
 legs = NodePath("Head")
 weapon = NodePath("SubViewport/Weapon")
@@ -69,7 +71,7 @@ texture = SubResource("ViewportTexture_84hrf")
 [node name="Head" type="AnimatedSprite2D" parent="Icon"]
 position = Vector2(0, 1)
 sprite_frames = ExtResource("2_84hrf")
-animation = &"downidle"
+animation = &"down"
 
 [node name="SubViewport" type="SubViewport" parent="Icon"]
 transparent_bg = true
@@ -79,7 +81,9 @@ size = Vector2i(128, 128)
 [node name="Weapon" type="Sprite2D" parent="Icon/SubViewport"]
 material = SubResource("ShaderMaterial_rywli")
 position = Vector2(64, 64)
+rotation = 2.0944
 texture = ExtResource("5_13rcp")
+flip_v = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 y_sort_enabled = true
@@ -104,6 +108,11 @@ shape = SubResource("CircleShape2D_5coah")
 
 [node name="Swing" parent="." instance=ExtResource("4_0l8l0")]
 position = Vector2(0, 8)
+angle = 3.142
+
+[node name="swing_detection" parent="." node_paths=PackedStringArray("swing") instance=ExtResource("9_rywli")]
+position = Vector2(0, 8)
+swing = NodePath("../Swing")
 
 [node name="InventoryManager" type="Node2D" parent="."]
 position = Vector2(0, 8)
