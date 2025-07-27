@@ -1,29 +1,30 @@
 [gd_scene load_steps=5 format=3 uid="uid://c3qq7kqaryq71"]
 
 [ext_resource type="Script" uid="uid://co5fkks8eshnw" path="res://game objects/Templates/Tree/tree.gd" id="1_ick3m"]
-[ext_resource type="Resource" uid="uid://cji4kltvclou8" path="res://resources/trees/normal_tree.tres" id="2_usg1k"]
-[ext_resource type="Texture2D" uid="uid://beqvlw3vchq0q" path="res://resources/trees/Tree.png" id="3_hqrcw"]
+[ext_resource type="Resource" uid="uid://cji4kltvclou8" path="res://resources/trees/pine1.tres" id="2_usg1k"]
+[ext_resource type="Texture2D" uid="uid://btlbpf0p644sp" path="res://resources/trees/Tree.png" id="3_hqrcw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ra52k"]
 resource_local_to_scene = true
 radius = 3.0
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("health_bar", "sprite", "collision")]
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("health_bar", "sprite", "collision", "body")]
 y_sort_enabled = true
 script = ExtResource("1_ick3m")
 tree_info = ExtResource("2_usg1k")
 health_bar = NodePath("Health")
 sprite = NodePath("Icon")
 collision = NodePath("StaticBody2D/CollisionShape2D")
+body = NodePath("StaticBody2D")
 
 [node name="Icon" type="Sprite2D" parent="."]
 y_sort_enabled = true
 texture_filter = 1
-position = Vector2(-0.500032, -11)
 texture = ExtResource("3_hqrcw")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." groups=["tree"]]
 position = Vector2(-1, -56)
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(0.499968, 56)

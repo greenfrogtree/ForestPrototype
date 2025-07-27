@@ -105,6 +105,7 @@ func weapon_bob()->void:
 			else:
 				weapon.position.y =default_y
 func play_attack(length: float, angle: float):
+	print("attack_anim")
 	var angle_3 = angle + 90 + 2*weapon_angle
 	var angle_4 = angle - 90 + 2*weapon_angle
 	attacking = true
@@ -117,7 +118,6 @@ func play_attack(length: float, angle: float):
 			swing(length, angle, true)
 	
 	if !trees_in_range:
-		print("no trees")
 		cur_weapon_state = weapon_state.NONE
 		if cur_state == state.IDLE:
 			update_to_class(weapon_dict[pre_idle_direction])
@@ -142,9 +142,15 @@ func swing(length, angle, flipped: bool):
 		cur_weapon_state =weapon_state.ATTACKED_1
 	else:
 		cur_weapon_state = weapon_state.ATTACKED_2
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.15).timeout
 	weapon.visible = false
 	await get_tree().create_timer(length).timeout
 	weapon.visible = true
 	weapon.rotation_degrees = angle_2
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.15).timeout
+func set_to_holding():
+	cur_weapon_state = weapon_state.NONE
+	if cur_state == state.IDLE:
+		update_to_class(weapon_dict[pre_idle_direction])
+	else:
+		update_to_class(weapon_dict[old_direction])

@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b7l36jcb1voj5" path="res://game objects/entities/swing_detection.gd" id="1_y4kbv"]
 
-[node name="swing_detection" type="Node2D" node_paths=PackedStringArray("collision")]
+[node name="swing_detection" type="Node2D" node_paths=PackedStringArray("collision", "area")]
 script = ExtResource("1_y4kbv")
 collision = NodePath("Area2D/CollisionPolygon2D")
+area = NodePath("Area2D")
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
 

@@ -7,13 +7,16 @@ extends CharacterBody2D
 @export var swing_detection: Node2D
 @export var inventory_manager: InventoryManager
 @export var animation : AnimatedSprite2D
-var attack_timer = attack_cooldown
 @export var attack_size =1
+@export var auto_attacking:= true
+var attack_timer = attack_cooldown
 var attack_damage = Global.damage
 var old_direction = "up"
 var new_direction = ""
 var angle: float
 var trees_in_range := 0
+
+var attacking := false
 signal durability_lost(amount)
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -24,7 +27,6 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
-	print(trees_in_range)
 	new_direction = ""
 	velocity= Vector2(0,0)
 	if Input.is_action_pressed("up"):
@@ -38,9 +40,22 @@ func _process(delta):
 	animation.character_direction = velocity
 	velocity = velocity.normalized()*speed
 	
-	if attack_timer <= 0 and trees_in_range >=1:
+	if attack_timer <= 0 and auto_attacking and attacking:
+		print("attempt attack")
 		attack_timer = attack_cooldown
-		swing()
+		if !swing_detection.check_for_trees():
+			attacking = false
+			animation.trees_in_range = false
+			animation.set_to_holding()		
+		else:
+			swing()
+		#figure out why this isn't triggering?
+		if !swing_detection.check_for_trees():
+			print("no trees")
+			attacking = false
+			animation.trees_in_range = false
+			animation.set_to_holding()		
+		
 	attack_timer -= delta
 	
 	if velocity != Vector2(0,0):
@@ -80,12 +95,8 @@ func _on_area_2d_3_area_exited(area):
 		area.object_root.taken = false
 	pass # Replace with function body.
 func new_tree_detected():
-	trees_in_range+=1
-	print(trees_in_range)
-	if trees_in_range > 0: 
-		animation.trees_in_range = true
+	attacking = true
+	animation.trees_in_range = true
 func tree_lost():
-	trees_in_range-=1
-	if trees_in_range <= 0: 
-		animation.trees_in_range = false 
-		trees_in_range =0
+	pass
+	#does not work right now: trees that are killed are not properly tracked

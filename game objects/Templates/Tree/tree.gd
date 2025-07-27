@@ -5,6 +5,7 @@ var item = preload("uid://by5cr47y56030")
 @export var health_bar: ProgressBar
 @export var sprite: Sprite2D
 @export var collision: CollisionShape2D
+@export var body: StaticBody2D
 var dead = false
 var rng = RandomNumberGenerator.new()
 # Called when the node enters the scene tree for the first time.
@@ -13,6 +14,7 @@ func _ready():
 	sprite.texture = tree_info.sprite
 	collision.shape.radius = tree_info.hitbox_radius
 	health_bar.max_value = health
+	sprite.position.y = -sprite.texture.get_height()/2
 	pass # Replace with function body.
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -27,7 +29,9 @@ func damage(amount):
 		die()
 func die():
 	dead = true
+	body.remove_from_group("tree")
 	sprite.texture = tree_info.dead_sprite
+	sprite.position.y = -sprite.texture.get_height()/2
 	health_bar.visible = false
 	for i in range(tree_info.drops.size()):
 		var item = tree_info.drops[i]
