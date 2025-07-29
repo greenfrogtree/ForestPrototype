@@ -42,6 +42,7 @@ swing_hitbox = NodePath("Swing")
 swing_detection = NodePath("swing_detection")
 inventory_manager = NodePath("InventoryManager")
 animation = NodePath("Icon")
+auto_attacking = false
 
 [node name="Icon" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("legs", "weapon", "weapon_renderer")]
 texture_filter = 1

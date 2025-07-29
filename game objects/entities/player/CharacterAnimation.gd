@@ -25,7 +25,8 @@ var weapon_dict = {
 	Vector2(1,-1): weapon_data.new(220, false, false),
 	Vector2(0,0): weapon_data.new(0,false,false)
 }
-var trees_in_range:= false
+var continue_attacking:= false
+
 class weapon_data:
 	var angle
 	var horizontal
@@ -57,6 +58,9 @@ func _ready():
 func _process(delta):
 	if attacking:
 		return
+	if !continue_attacking:
+		set_to_holding()
+			
 	pass
 	weapon_bob()
 	
@@ -117,7 +121,7 @@ func play_attack(length: float, angle: float):
 		weapon_state.ATTACKED_2:
 			swing(length, angle, true)
 	
-	if !trees_in_range:
+	if !continue_attacking:
 		cur_weapon_state = weapon_state.NONE
 		if cur_state == state.IDLE:
 			update_to_class(weapon_dict[pre_idle_direction])

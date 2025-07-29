@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3 uid="uid://bdgdq4i6rvtv0"]
+
+[ext_resource type="Script" uid="uid://5075ydrlsm2b" path="res://addons/gaea/generators/2D/noise_generator/noise_generator.gd" id="1_ajvtv"]
+[ext_resource type="Script" uid="uid://0ytwro11sigb" path="res://addons/gaea/modifiers/2D/modifier_2d.gd" id="2_2e7qk"]
+[ext_resource type="Script" uid="uid://nc5oxh0xkvi" path="res://addons/gaea/generators/2D/noise_generator/noise_generator_settings.gd" id="3_1wnrg"]
+[ext_resource type="Script" uid="uid://bnkqxlg803bow" path="res://addons/gaea/generators/2D/noise_generator/noise_generator_data.gd" id="4_4cxyb"]
+[ext_resource type="Script" uid="uid://50bhhp1fioay" path="res://addons/gaea/renderers/2D/gaea_renderer_2d.gd" id="5_km0d6"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_i38u8"]
+frequency = 0.0092
+offset = Vector3(218.75, 0, 0)
+fractal_octaves = 4
+fractal_lacunarity = 3.0
+
+[sub_resource type="Resource" id="Resource_w2q5k"]
+resource_name = "Settings"
+script = ExtResource("3_1wnrg")
+tiles = Array[ExtResource("4_4cxyb")]([])
+noise = SubResource("FastNoiseLite_i38u8")
+infinite = false
+world_size = Vector2i(256, 256)
+falloff_enabled = false
+modifiers = Array[ExtResource("2_2e7qk")]([])
+metadata/_custom_type_script = "uid://nc5oxh0xkvi"
+
+[node name="Node2D" type="Node2D"]
+
+[node name="NoiseGenerator" type="Node" parent="."]
+script = ExtResource("1_ajvtv")
+settings = SubResource("Resource_w2q5k")
+metadata/_custom_type_script = "uid://5075ydrlsm2b"
+
+[node name="GaeaRenderer2D" type="Node" parent="."]
+script = ExtResource("5_km0d6")
+metadata/_custom_type_script = "uid://50bhhp1fioay"

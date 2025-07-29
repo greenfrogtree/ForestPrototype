@@ -9,7 +9,7 @@ extends CharacterBody2D
 @export var animation : AnimatedSprite2D
 @export var attack_size =1
 @export var auto_attacking:= true
-var attack_timer = attack_cooldown
+var attack_timer = 0
 var attack_damage = Global.damage
 var old_direction = "up"
 var new_direction = ""
@@ -39,22 +39,25 @@ func _process(delta):
 		velocity.x += 1
 	animation.character_direction = velocity
 	velocity = velocity.normalized()*speed
-	
+	if attack_timer <= 0 and !auto_attacking and Input.is_action_just_pressed("attack"):
+		attacking = true
+		animation.continue_attacking = true
+		attack_timer = attack_cooldown
+		swing()
+	if attack_timer <= -0.5:
+		attacking = false
+		animation.continue_attacking = false
 	if attack_timer <= 0 and auto_attacking and attacking:
 		print("attempt attack")
 		attack_timer = attack_cooldown
 		if !swing_detection.check_for_trees():
 			attacking = false
-			animation.trees_in_range = false
-			animation.set_to_holding()		
+			animation.continue_attacking = false
+			
 		else:
 			swing()
 		#figure out why this isn't triggering?
-		if !swing_detection.check_for_trees():
-			print("no trees")
-			attacking = false
-			animation.trees_in_range = false
-			animation.set_to_holding()		
+		
 		
 	attack_timer -= delta
 	
@@ -95,8 +98,9 @@ func _on_area_2d_3_area_exited(area):
 		area.object_root.taken = false
 	pass # Replace with function body.
 func new_tree_detected():
-	attacking = true
-	animation.trees_in_range = true
+	if auto_attacking:
+		attacking = true
+		animation.continue_attacking = true
 func tree_lost():
 	pass
 	#does not work right now: trees that are killed are not properly tracked

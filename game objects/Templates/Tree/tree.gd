@@ -10,11 +10,6 @@ var dead = false
 var rng = RandomNumberGenerator.new()
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	health = tree_info.health
-	sprite.texture = tree_info.sprite
-	collision.shape.radius = tree_info.hitbox_radius
-	health_bar.max_value = health
-	sprite.position.y = -sprite.texture.get_height()/2
 	pass # Replace with function body.
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -44,6 +39,13 @@ func spawn_item(location, resource):
 	new_item.item_info = resource
 	new_item.global_position = location
 	get_tree().get_root().add_child(new_item)
-	
+
+func push_info(info):
+	tree_info = info
+	health = tree_info.health
+	sprite.texture = tree_info.sprite
+	collision.shape.radius = tree_info.hitbox_radius
+	health_bar.max_value = health
+	sprite.position.y = -sprite.texture.get_height()/2
 	
 	

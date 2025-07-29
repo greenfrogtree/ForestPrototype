@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://1kgvy52b4kqi"]
+
+[ext_resource type="Script" uid="uid://c1n2shrrmcej2" path="res://object_placement.gd" id="1_nuw5y"]
+[ext_resource type="Script" uid="uid://bmlec8kmlwekt" path="res://systems/proc_gen/object_data.gd" id="2_pcb2p"]
+[ext_resource type="Resource" uid="uid://deqq3yfj5yxrl" path="res://resources/trees/pine3.tres" id="3_6v3w6"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nuw5y"]
+
+[sub_resource type="Resource" id="Resource_b72cs"]
+script = ExtResource("2_pcb2p")
+object_type = 0
+object_info = ExtResource("3_6v3w6")
+min = -1.0
+max = 0.0
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[sub_resource type="Resource" id="Resource_u2ee5"]
+script = ExtResource("2_pcb2p")
+object_type = 0
+min = 0.0
+max = 0.0
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[node name="ObjectPlacement" type="Node2D"]
+script = ExtResource("1_nuw5y")
+noise = SubResource("FastNoiseLite_nuw5y")
+objects = Array[ExtResource("2_pcb2p")]([SubResource("Resource_b72cs"), SubResource("Resource_u2ee5")])
