@@ -26,15 +26,15 @@ func _ready():
 	#generate_chunk(Vector2(-1000,-1000), 20, 100, 0.4)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	cur_chunk = Vector2(floor(player.global_position.x/1000)+500,floor(player.global_position.y/1000)+500)
-		
-	if cur_chunk != past_chunk:
-		for i in [-1,0,1]:	
-			for j in [-1,0,1]:
-				if chunks[cur_chunk.x+i][cur_chunk.y+j] == 0:
-					generate_chunk(Vector2((cur_chunk.x-500+i)*100,(cur_chunk.y-500+j)*100), 20, 50, 0.4)		
-					chunks[cur_chunk.x+i][cur_chunk.y+j] = 1
-	past_chunk = cur_chunk
+	#cur_chunk = Vector2(floor(player.global_position.x/1000)+500,floor(player.global_position.y/1000)+500)
+		#
+	#if cur_chunk != past_chunk:
+		#for i in [-1,0,1]:	
+			#for j in [-1,0,1]:
+				#if chunks[cur_chunk.x+i][cur_chunk.y+j] == 0:
+					#generate_chunk(Vector2((cur_chunk.x-500+i)*100,(cur_chunk.y-500+j)*100), 20, 50, 0.4)		
+					#chunks[cur_chunk.x+i][cur_chunk.y+j] = 1
+	#past_chunk = cur_chunk
 	pass
 	
 	

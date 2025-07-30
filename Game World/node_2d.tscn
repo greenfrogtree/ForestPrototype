@@ -1,14 +1,78 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhy3c6walnpbs"]
+[gd_scene load_steps=14 format=3 uid="uid://dhy3c6walnpbs"]
 
 [ext_resource type="Script" uid="uid://4kvdht5bogg6" path="res://Game World/World.gd" id="1_xyjv1"]
+[ext_resource type="PackedScene" uid="uid://1kgvy52b4kqi" path="res://systems/proc_gen/object_placement.tscn" id="2_cu1d3"]
 [ext_resource type="Script" uid="uid://d3lrequ8n2syn" path="res://Camera2D.gd" id="2_k343x"]
+[ext_resource type="Script" uid="uid://bmlec8kmlwekt" path="res://systems/proc_gen/object_data.gd" id="3_ax6b7"]
+[ext_resource type="Resource" uid="uid://deqq3yfj5yxrl" path="res://resources/trees/pine3.tres" id="4_yh2hb"]
+[ext_resource type="Resource" uid="uid://pa40hrqmm8gw" path="res://resources/trees/pine2.tres" id="5_yh2hb"]
+[ext_resource type="Resource" uid="uid://cji4kltvclou8" path="res://resources/trees/pine1.tres" id="6_o16fm"]
 [ext_resource type="PackedScene" uid="uid://3lor4b15v3sl" path="res://game objects/entities/player/player.tscn" id="7_dfuo4"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yh2hb"]
+noise_type = 3
+frequency = 0.476
+fractal_octaves = 6
+fractal_gain = 0.2
+metadata/_preview_in_3d_space_ = true
+
+[sub_resource type="Resource" id="Resource_o16fm"]
+script = ExtResource("3_ax6b7")
+object_type = 3
+object_info = ExtResource("4_yh2hb")
+min = -1.0
+max = 0.0
+offset_range = 0.0
+spawn_chance = 1.0
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[sub_resource type="Resource" id="Resource_2e76l"]
+script = ExtResource("3_ax6b7")
+object_type = 0
+object_info = ExtResource("4_yh2hb")
+min = 0.0
+max = 0.2
+offset_range = 1.0
+spawn_chance = 1.0
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[sub_resource type="Resource" id="Resource_45g2o"]
+script = ExtResource("3_ax6b7")
+object_type = 0
+object_info = ExtResource("5_yh2hb")
+min = 0.2
+max = 0.4
+offset_range = 2.0
+spawn_chance = 1.0
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[sub_resource type="Resource" id="Resource_1phgd"]
+script = ExtResource("3_ax6b7")
+object_type = 0
+object_info = ExtResource("6_o16fm")
+min = 0.4
+max = 1.0
+offset_range = 3.0
+spawn_chance = 1.0
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "objectsroot", "durability_bar")]
 script = ExtResource("1_xyjv1")
 player = NodePath("objectsroot/Player2")
 objectsroot = NodePath("objectsroot")
 durability_bar = NodePath("CanvasLayer/Durability")
+
+[node name="ObjectPlacement" parent="." node_paths=PackedStringArray("player", "object_root", "debug_text") instance=ExtResource("2_cu1d3")]
+noise = SubResource("FastNoiseLite_yh2hb")
+objects = Array[ExtResource("3_ax6b7")]([SubResource("Resource_o16fm"), SubResource("Resource_2e76l"), SubResource("Resource_45g2o"), SubResource("Resource_1phgd")])
+player = NodePath("../objectsroot/Player2")
+object_root = NodePath("../objectsroot")
+chunk_size = 100
+grid_size = 10
+chunk_gen_radius = 4
+chunk_load_radius = 2
+debug_text = NodePath("../CanvasLayer/RichTextLabel")
+noise_factor = 1.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
@@ -27,3 +91,9 @@ offset_top = 4.0
 offset_right = 212.0
 offset_bottom = 31.0
 scale = Vector2(0.164362, 0.164362)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer"]
+offset_top = 8.0
+offset_right = 138.0
+offset_bottom = 57.0
+text = "test"

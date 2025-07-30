@@ -12,6 +12,8 @@ object_type = 0
 object_info = ExtResource("3_6v3w6")
 min = -1.0
 max = 0.0
+offset_range = 0.0
+spawn_chance = 0.0
 metadata/_custom_type_script = "uid://bmlec8kmlwekt"
 
 [sub_resource type="Resource" id="Resource_u2ee5"]
@@ -19,6 +21,8 @@ script = ExtResource("2_pcb2p")
 object_type = 0
 min = 0.0
 max = 0.0
+offset_range = 0.0
+spawn_chance = 0.0
 metadata/_custom_type_script = "uid://bmlec8kmlwekt"
 
 [node name="ObjectPlacement" type="Node2D"]

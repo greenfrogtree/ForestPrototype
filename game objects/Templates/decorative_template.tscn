@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dnkp4hkoptjki"]
+
+[ext_resource type="Script" uid="uid://di5uy0433ooe6" path="res://game objects/Templates/decorative_template.gd" id="1_1nmts"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_1nmts")

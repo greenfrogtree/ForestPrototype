@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://i48nth1vp3ab" path="res://resources/trees/Tree3Stump.png" id="1_5vkyd"]
 [ext_resource type="Script" uid="uid://by5luglqbvrtd" path="res://resources/trees/tree_resource.gd" id="1_b5aj2"]
-[ext_resource type="Texture2D" uid="uid://xtvittpgus85" path="res://resources/items/WoodItem.png" id="2_s3qp7"]
+[ext_resource type="Resource" uid="uid://dlyufyd10jl88" path="res://resources/items/wood.tres" id="2_5vkyd"]
 [ext_resource type="Texture2D" uid="uid://drdiub0imfcpa" path="res://resources/trees/Tree3.png" id="4_xi10e"]
 
 [resource]
@@ -12,6 +12,6 @@ sprite = ExtResource("4_xi10e")
 dead_sprite = ExtResource("1_5vkyd")
 health = 25
 hitbox_radius = 1.5
-drops = Array[Resource]([ExtResource("2_s3qp7")])
+drops = Array[Resource]([ExtResource("2_5vkyd")])
 drops_ranges = Array[Vector2]([Vector2(1, 2)])
 metadata/_custom_type_script = "uid://by5luglqbvrtd"
