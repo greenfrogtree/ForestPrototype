@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://1kgvy52b4kqi"]
 
-[ext_resource type="Script" uid="uid://c1n2shrrmcej2" path="res://object_placement.gd" id="1_nuw5y"]
+[ext_resource type="Script" uid="uid://c1n2shrrmcej2" path="res://systems/proc_gen/object_placement.gd" id="1_nuw5y"]
 [ext_resource type="Script" uid="uid://bmlec8kmlwekt" path="res://systems/proc_gen/object_data.gd" id="2_pcb2p"]
 [ext_resource type="Resource" uid="uid://deqq3yfj5yxrl" path="res://resources/trees/pine3.tres" id="3_6v3w6"]
 

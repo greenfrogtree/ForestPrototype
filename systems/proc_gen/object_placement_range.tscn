@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dswdjxq2ltlkr"]
+
+[ext_resource type="Script" uid="uid://cvr2sgneme74h" path="res://systems/proc_gen/object_placement_range.gd" id="1_cgw7m"]
+
+[node name="ObjectPlacementRange" type="Node2D"]
+script = ExtResource("1_cgw7m")

@@ -27,6 +27,7 @@ func die():
 	body.remove_from_group("tree")
 	sprite.texture = tree_info.dead_sprite
 	sprite.position.y = -sprite.texture.get_height()/2
+	collision.set_deferred("disabled",true)
 	health_bar.visible = false
 	for i in range(tree_info.drops.size()):
 		var item = tree_info.drops[i]
