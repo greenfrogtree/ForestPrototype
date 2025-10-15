@@ -1,15 +1,19 @@
 extends Node2D
-@export var noise: FastNoiseLite
-@export var objects: Array[object_data]
+@export var settings: proc_gen_obj_settings
 @export var player: CharacterBody2D
 @export var object_root: Node2D
-@export var chunk_size: int
-@export var grid_size: int
-@export var chunk_gen_radius: int
-@export var chunk_load_radius: int
 @export var debug_text: RichTextLabel
-@export var noise_factor: float
-@onready var grid_num = floor(chunk_size/grid_size)
+
+var noise: FastNoiseLite
+var objects: Array[object_data]
+var chunk_size: int
+var grid_size: int
+var noise_factor: float
+var chunk_gen_radius: int
+var chunk_load_radius: int
+
+@onready var grid_num = floor(settings.chunk_size/settings.grid_size)
+
 var generated_points = []
 var cur_chunk: Vector2
 var old_chunk: Vector2
@@ -30,6 +34,13 @@ class chunk_info:
 var rng = RandomNumberGenerator.new()
 func _ready()-> void:
 	pass
+	var noise= settings.noise
+	var objects= settings.objects
+	var chunk_size = settings.chunk_size
+	var grid_size = settings.grid_size
+	var noise_factor = settings.noise_factor
+	var chunk_gen_radius = settings.chunk_gen_radius
+	var chunk_load_radius = settings.chunk_load_radius
 	#print(objects)
 	#print(grid_num)
 func _process(delta) -> void:

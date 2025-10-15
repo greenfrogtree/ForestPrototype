@@ -38,6 +38,8 @@ _data = {
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("swing_hitbox", "swing_detection", "inventory_manager", "animation")]
 script = ExtResource("1_65vsc")
 speed = 60
+attack_cooldown = 0.5
+flip_duration = 0.1
 swing_hitbox = NodePath("Swing")
 swing_detection = NodePath("swing_detection")
 inventory_manager = NodePath("InventoryManager")

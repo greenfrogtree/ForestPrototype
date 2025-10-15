@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="proc_gen_obj_settings" load_steps=11 format=3 uid="uid://ds5jvlnwqrvtk"]
+
+[ext_resource type="Script" uid="uid://bmlec8kmlwekt" path="res://systems/proc_gen/object_data.gd" id="1_n0rdh"]
+[ext_resource type="Script" uid="uid://783gyvtdfwef" path="res://resources/proc gen settings/proc_gen_settings_resource.gd" id="2_080ba"]
+[ext_resource type="Resource" uid="uid://deqq3yfj5yxrl" path="res://resources/trees/pine3.tres" id="2_tptn3"]
+[ext_resource type="Resource" uid="uid://pa40hrqmm8gw" path="res://resources/trees/pine2.tres" id="3_m5dys"]
+[ext_resource type="Resource" uid="uid://cji4kltvclou8" path="res://resources/trees/pine1.tres" id="4_svrvp"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tptn3"]
+
+[sub_resource type="Resource" id="Resource_m5dys"]
+script = ExtResource("1_n0rdh")
+object_type = 3
+min = 0.0
+max = 0.5
+offset_range = 0.0
+spawn_chance = 0.0
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[sub_resource type="Resource" id="Resource_svrvp"]
+script = ExtResource("1_n0rdh")
+object_type = 0
+object_info = ExtResource("2_tptn3")
+min = 0.5
+max = 1.0
+offset_range = 0.0
+spawn_chance = 1.0
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[sub_resource type="Resource" id="Resource_ck4fe"]
+script = ExtResource("1_n0rdh")
+object_type = 0
+object_info = ExtResource("3_m5dys")
+min = 1.0
+max = 1.5
+offset_range = 0.0
+spawn_chance = 0.8
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[sub_resource type="Resource" id="Resource_d7fnq"]
+script = ExtResource("1_n0rdh")
+object_type = 0
+object_info = ExtResource("4_svrvp")
+min = 1.5
+max = 2.0
+offset_range = 0.0
+spawn_chance = 0.6
+metadata/_custom_type_script = "uid://bmlec8kmlwekt"
+
+[resource]
+script = ExtResource("2_080ba")
+noise = SubResource("FastNoiseLite_tptn3")
+objects = Array[ExtResource("1_n0rdh")]([SubResource("Resource_m5dys"), SubResource("Resource_svrvp"), SubResource("Resource_ck4fe"), SubResource("Resource_d7fnq")])
+chunk_size = 100
+grid_size = 10
+noise_factor = 0.0
+chunk_gen_radius = 3
+chunk_load_radius = 1
+metadata/_custom_type_script = "uid://783gyvtdfwef"

@@ -108,18 +108,18 @@ func weapon_bob()->void:
 				weapon.position.y = default_y-1
 			else:
 				weapon.position.y =default_y
-func play_attack(length: float, angle: float):
+func play_attack(length: float, angle: float, flip_time):
 	print("attack_anim")
 	var angle_3 = angle + 90 + 2*weapon_angle
 	var angle_4 = angle - 90 + 2*weapon_angle
 	attacking = true
 	match cur_weapon_state:
 		weapon_state.NONE:	
-			swing(length, angle,false)
+			swing(length, angle,false, flip_time)
 		weapon_state.ATTACKED_1:
-			swing(length, angle,false)
+			swing(length, angle,false, flip_time)
 		weapon_state.ATTACKED_2:
-			swing(length, angle, true)
+			swing(length, angle, true, flip_time)
 	
 	if !continue_attacking:
 		cur_weapon_state = weapon_state.NONE
@@ -132,7 +132,7 @@ func update_to_class(info: weapon_data):
 	weapon.rotation_degrees = info.angle - weapon_angle
 	weapon.flip_h = info.horizontal
 	weapon.flip_v = info.vertical
-func swing(length, angle, flipped: bool):
+func swing(length, angle, flipped: bool, flip_time: float):
 	var angle_1 = angle - 90 - weapon_angle
 	var angle_2 = angle + 90 - weapon_angle
 	weapon.flip_h = false
@@ -146,12 +146,12 @@ func swing(length, angle, flipped: bool):
 		cur_weapon_state =weapon_state.ATTACKED_1
 	else:
 		cur_weapon_state = weapon_state.ATTACKED_2
-	await get_tree().create_timer(0.15).timeout
+	await get_tree().create_timer(flip_time).timeout
 	weapon.visible = false
 	await get_tree().create_timer(length).timeout
 	weapon.visible = true
 	weapon.rotation_degrees = angle_2
-	await get_tree().create_timer(0.15).timeout
+	await get_tree().create_timer(flip_time).timeout
 func set_to_holding():
 	cur_weapon_state = weapon_state.NONE
 	if cur_state == state.IDLE:

@@ -1,8 +1,9 @@
 extends CharacterBody2D
 @export var speed = 200
 
-@export var attack_cooldown = 2
+@export var attack_cooldown = 2.0
 @export var attack_duration = 0.1
+@export var flip_duration = 0.05
 @export var swing_hitbox: Node2D
 @export var swing_detection: Node2D
 @export var inventory_manager: InventoryManager
@@ -69,7 +70,7 @@ func _process(delta):
 	move_and_slide()
 func swing():
 	swing_hitbox.collision.disabled = false
-	animation.play_attack(attack_duration, rad_to_deg(angle) )
+	animation.play_attack(attack_duration, rad_to_deg(angle), flip_duration)
 	await get_tree().create_timer(attack_duration).timeout
 	swing_hitbox.collision.disabled = true
 	
