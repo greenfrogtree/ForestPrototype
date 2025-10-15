@@ -1,9 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://dhy3c6walnpbs"]
+[gd_scene load_steps=6 format=3 uid="uid://dhy3c6walnpbs"]
 
 [ext_resource type="Script" uid="uid://4kvdht5bogg6" path="res://Game World/World.gd" id="1_xyjv1"]
 [ext_resource type="PackedScene" uid="uid://1kgvy52b4kqi" path="res://systems/proc_gen/object_placement.tscn" id="2_cu1d3"]
 [ext_resource type="Script" uid="uid://d3lrequ8n2syn" path="res://Camera2D.gd" id="2_k343x"]
-[ext_resource type="Script" uid="uid://c1n2shrrmcej2" path="res://systems/proc_gen/object_placement.gd" id="3_cu1d3"]
 [ext_resource type="Resource" uid="uid://ds5jvlnwqrvtk" path="res://resources/proc gen settings/obj_1.tres" id="4_cu1d3"]
 [ext_resource type="PackedScene" uid="uid://3lor4b15v3sl" path="res://game objects/entities/player/player.tscn" id="7_dfuo4"]
 
@@ -14,7 +13,6 @@ objectsroot = NodePath("objectsroot")
 durability_bar = NodePath("CanvasLayer/Durability")
 
 [node name="ObjectPlacement" parent="." node_paths=PackedStringArray("player", "object_root", "debug_text") instance=ExtResource("2_cu1d3")]
-script = ExtResource("3_cu1d3")
 settings = ExtResource("4_cu1d3")
 player = NodePath("../objectsroot/Player2")
 object_root = NodePath("../objectsroot")

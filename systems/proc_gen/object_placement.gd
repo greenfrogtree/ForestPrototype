@@ -37,6 +37,7 @@ func _ready()-> void:
 	var noise= settings.noise
 	var objects= settings.objects
 	var chunk_size = settings.chunk_size
+	print("chunksize:" +str(chunk_size))
 	var grid_size = settings.grid_size
 	var noise_factor = settings.noise_factor
 	var chunk_gen_radius = settings.chunk_gen_radius
@@ -46,6 +47,7 @@ func _ready()-> void:
 func _process(delta) -> void:
 	pass
 	cur_chunk = Vector2(floor(player.global_position.x/chunk_size), floor(player.global_position.y/chunk_size))
+	
 	debug_text.text = str(cur_chunk)
 	if cur_chunk == old_chunk:
 		return
